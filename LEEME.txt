@@ -1,0 +1,18 @@
+Codex Penitentiae — Penance Overview 1.0.0
+Versión estable para Darktide en PC
+
+Si ya usás PenanceOverview, cerrá Darktide y conservá una copia de tu versión anterior fuera de mods. Reemplazá la carpeta PenanceOverview y mantené la entrada existente en mod_load_order.txt.
+
+Primera instalación
+1. Instalá Darktide Mod Loader y Darktide Mod Framework.
+2. Copiá PenanceOverview dentro de mods. Verificá que exista mods/PenanceOverview/PenanceOverview.mod.
+3. Agregá PenanceOverview en una línea propia de mods/mod_load_order.txt.
+4. Abrí el menú de penitencias y elegí Resumen u Overview.
+
+Hacé clic en una tarjeta para abrir su categoría. El porcentaje global usa la suma de completadas dividida por el total disponible. Al completar todas, el número y los laureles pasan a dorado y aparecen dos estandartes.
+Para verlos antes, escribí /codexpreview en la Mourningstar y abrí Resumen. Solo dura una visita. El porcentaje y su color siguen reflejando el progreso real.
+
+Cambios desde 0.7.1
+Ajuste de barra y presillas, acceso por clic, borde al pasar el mouse y traducciones de la interfaz del mod en ocho idiomas. Los nombres de categorías provienen del juego.
+Pruebas simuladas con Lua 5.4. Aspecto y navegación por clic comprobados en el juego. Otras resoluciones e idiomas se probaron mediante simulación.
+Si falla, cerrá el juego y restaurá la carpeta anterior o quitá la línea PenanceOverview. Los registros se guardan en %APPDATA%\Fatshark\Darktide\console_logs.
