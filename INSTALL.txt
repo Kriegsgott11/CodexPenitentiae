@@ -1,0 +1,6 @@
+Codex Penitentiae - Penance Overview 1.0.0
+Requires Darktide Mod Loader and Darktide Mod Framework on PC.
+Close Darktide. Copy PenanceOverview into the game's mods folder.
+Check for mods/PenanceOverview/PenanceOverview.mod and add PenanceOverview once to mods/mod_load_order.txt on its own line.
+If updating from RC1, the mod files are identical. No reinstall required.
+Open Penances > Overview and click any category. Type /codexpreview in the Mourningstar to preview banners for one visit. Remove the load order entry to disable the mod.
