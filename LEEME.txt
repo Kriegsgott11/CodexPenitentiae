@@ -9,10 +9,8 @@ Primera instalación
 3. Agregá PenanceOverview en una línea propia de mods/mod_load_order.txt.
 4. Abrí el menú de penitencias y elegí Resumen u Overview.
 
-Hacé clic en una tarjeta para abrir su categoría. El porcentaje global usa la suma de completadas dividida por el total disponible. Al completar todas, el número y los laureles pasan a dorado y aparecen dos estandartes.
+Hacé clic en una tarjeta para abrir su categoría. El porcentaje global se calcula dividiendo la suma de las penitencias completadas por el total disponible. Si no hay penitencias disponibles, el resumen muestra «—».
 
-Cambios en 1.0.1
-Se eliminó el comando de vista previa. Los estandartes solo aparecen al completar todas las penitencias disponibles. Si no hay ninguna disponible, el resumen muestra «—».
 La interfaz del mod incluye ocho idiomas. Los nombres de categorías provienen del juego.
 Consultá docs/QA.md en el repositorio para ver las pruebas simuladas y las comprobaciones pendientes en Darktide.
 
