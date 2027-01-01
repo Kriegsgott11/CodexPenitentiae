@@ -1,10 +1,6 @@
-![Codex Penitentiae](docs/cover.png)
-
 # Codex Penitentiae — Penance Overview
 
 A single-screen penance tracker for Warhammer 40,000: Darktide on PC. Open **Penances → Overview** to see every category, its completed count, a progress bar and your overall percentage. Click a card to open that category in the native browser.
-
-Version **1.0.1** removes the banner preview. The [1.0.0 screenshot](docs/overview-1.0.0.webp) shows the former preview at 99.8%. In 1.0.1 the banners appear only at full completion.
 
 ## Install
 
@@ -16,9 +12,9 @@ Version **1.0.1** removes the banner preview. The [1.0.0 screenshot](docs/overvi
 
 For updates, back up the old folder outside mods, then replace it. To disable the mod, remove its load order entry. [Guía en español](LEEME.txt).
 
-## Progress and banners
+## Progress
 
-Each penance counts equally. Overview divides the total completed count by the total available across all categories. It shows “—” when none are available and caps incomplete progress at 99.9%. Completing every available penance turns the percentage and laurels gold and displays two banners. The mod only reads your progress.
+Each penance counts equally. Overview divides the total completed count by the total available across all categories. It shows “—” when none are available and caps incomplete progress at 99.9%. The mod only reads your progress.
 
 The mod supplies English, Spanish, French, German, Italian, Polish, Russian and Brazilian Portuguese labels. Category names and icons come from the game.
 
