@@ -9,13 +9,6 @@ local function percent(done, total)
   return string.format("%.1f%%", math.min(99.9, 100 * done / total))
 end
 
--- A local, single-visit preview. Never override the score or completion state.
-local preview_pending = false
-mod:command("codexpreview", mod:localize("preview"), function()
-  preview_pending = true
-  mod:echo(mod:localize("preview"))
-end)
-
 -- Select through the native menu. Its callback defers switching until the next
 -- update, after the current widget has finished drawing.
 local function open_category(owner,id)
@@ -36,7 +29,7 @@ local function open_category(owner,id)
   end
 end
 
-local function build(categories,preview,owner)
+local function build(categories,owner)
   local UIWidget = require("scripts/managers/ui/ui_widget")
   local passes = {}
   local function add(kind, value, x,y,w,h,z,color,font,align)
@@ -167,7 +160,7 @@ local function build(categories,preview,owner)
   half(960,u,0)
 
   local mastered = total > 0 and done == total
-  if mastered or preview then
+  if mastered then
     -- A continuous shop rail behind the score plate hides both inner joins.
     -- The loops start 16 units down. Overlay them on the metal at rail_y - 5.
     local rail_y = 813
@@ -214,8 +207,6 @@ mod:hook_safe(view,"_setup_top_panel",function(self)
     key=key, display_name="po_summary",
     on_enter=function()
       clear(self)
-      self._po_preview = preview_pending
-      preview_pending = false
       self._po_failed = false
       local track = self._wintrack_element
       if track then
@@ -252,7 +243,7 @@ mod:hook_safe(view,"_update_current_panel",function(self)
   if self._selected_top_option_key ~= key or self._po_widget or self._po_failed or self._is_loading then return end
   if not self._category_button_config or #self._category_button_config == 0 then return end
   self._po_failed = true
-  self._po_widget = build(self._category_button_config,self._po_preview,self)
+  self._po_widget = build(self._category_button_config,self)
   table.insert(self._widgets,self._po_widget)
   self._po_failed = false
 end)

@@ -1,8 +1,7 @@
 local hooks={}
 local mod={hook=function(_,cls,name,f) hooks[name]=f end,localize=function(_,s)return s end}
 mod.hook_safe=mod.hook
-function mod:command(name,desc,fn) assert(name=="codexpreview"); self.preview=fn end
-function mod:echo() end
+function mod:command(name) assert(name~="codexpreview", "Removed preview command registered") end
 function get_mod() return mod end
 function Localize(s) return s end
 package.loaded["scripts/managers/ui/ui_widget"]={init=function(n,p)return p end,create_definition=function(p,id)assert(id=="canvas") return p end,destroy=function() end}
@@ -126,19 +125,23 @@ for _,test in ipairs({{15,147,147,60,60,"100%"},{15,800,800,56,58,"99.8%"},{12,1
  print("OK",test[1],test[6])
 end
 
-mod.preview()
-for _,n in ipairs({2,0}) do
+-- Rebuild the same view as the available penances change between visits.
+local category=v._category_button_config[2]
+for _,done in ipairs({9999,10000,9999}) do
+ category.completed_count=done
+ local complete=done==category.total_count
  option.on_enter()
  hooks._update_current_panel(v)
  local w=v._widgets[1]
- assert(w[#w].value=="99.9%")
- check(w,n,false)
+ assert(w[#w].value==(complete and "100%" or "99.9%"))
+ check(w,complete and 2 or 0,complete)
  option.on_exit()
 end
-print("OK preview reset")
+print("OK banners follow real progress across visits")
 
 -- The game owns the renderer. Here we exercise callbacks and the virtual layout.
 local languages=dofile("PenanceOverview/scripts/mods/PenanceOverview/PenanceOverview_localization.lua")
+assert(languages.preview==nil)
 local sizes={{1280,720},{1920,1080},{2560,1440},{3840,2160},{1920,1200},{3440,1440},{1280,1024}}
 local cases=0
 v._panel_options[2].key="browser"
@@ -147,7 +150,7 @@ v._top_panel.set_selected_panel_index=function(_,slot,invoke)
  v._switch_to_panel_index=slot
 end
 for lang,label in pairs(languages.tab) do
- assert(languages.description[lang] and languages.preview[lang])
+ assert(languages.description[lang])
  Localize=function(name) return label.." "..name end
  for _,size in ipairs(sizes) do
   local scale=math.min(size[1]/1920,size[2]/1080)

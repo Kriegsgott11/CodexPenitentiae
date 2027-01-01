@@ -1,13 +1,20 @@
-# Validación de 1.0.0
+# Validación de 1.0.1
 
-## Automatizada
+## Pruebas automatizadas
 
-Lua 5.4 con dobles de DMF y UIWidget. Se probaron 12, 15 y 16 categorías, el total vacío, el 99,8 %, el 99,9 %, el 100 %, la aparición de los estandartes y la caducidad de la vista previa. Las 840 selecciones simuladas combinan 15 tarjetas, 8 idiomas y 7 ventanas virtuales con escala proporcional. Se comprueban las dimensiones, el índice elegido y el envío al panel browser. Las pruebas no ejecutan el motor, las tipografías ni el controlador de entrada real.
+La suite pasó con Lua 5.4 mediante Lupa. Para repetirla con Lua 5.4 instalado, ejecutá `lua test.lua` desde la raíz del repositorio.
 
-## Prueba en Darktide
+- Se simularon 12, 15 y 16 categorías. Se comprobó el cálculo ponderado, el total vacío, el 99,8 %, el tope de 99,9 % y el 100 %.
+- Con 9.999, 10.000 y luego 9.999 penitencias completadas sobre 10.000, se verificaron cero, dos y cero estandartes en visitas sucesivas. La suite también detecta si vuelve el comando de vista previa o su traducción.
+- Las 840 selecciones combinan 15 tarjetas, 8 idiomas y 7 tamaños virtuales. Se comprobaron las zonas de clic, el borde al pasar el mouse, el bloqueo con resultados visibles y la selección de la categoría en el panel nativo.
 
-El jugador confirmó el resaltado y la navegación por clic en la versión candidata. La captura en inglés muestra la vista previa de los estandartes al 99,8 %. La versión 1.0.0 conserva los mismos archivos del mod.
+La suite simula DMF y UIWidget. No ejecuta el motor de Darktide ni reproduce las fuentes o la entrada real.
 
-## Cobertura pendiente
+## Verificación pendiente en Darktide
 
-Probar el 100 % real, otras escalas, idiomas y resoluciones dentro del juego. El resultado simulado no valida el renderizado del motor en cada configuración.
+1. Abrí y cerrá el menú dos veces. Comprobá que aparezca una sola pestaña Resumen y compará los totales con los del navegador nativo.
+2. Pasá el mouse por varias tarjetas, abrí sus categorías y volvé a Resumen. Revisá textos largos y escalado en distintas resoluciones e idiomas.
+3. Volvé a recompensas y verificá que el panel recupere el foco y responda al teclado y al mouse.
+4. Con progreso incompleto, verificá que no haya estandartes. Con el 100 % real, comprobá los dos estandartes, el porcentaje dorado y los laureles dorados.
+
+La [captura de 1.0.0](overview-1.0.0.webp) muestra la vista previa al 99,8 %. El resaltado y la navegación por clic se comprobaron en aquella versión candidata.

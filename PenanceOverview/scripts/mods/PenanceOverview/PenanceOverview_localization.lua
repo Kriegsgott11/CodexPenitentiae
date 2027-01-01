@@ -13,14 +13,4 @@ return {
     ru="Нажмите на категорию, чтобы открыть список искуплений.",
     ["br-pt"]="Clique numa categoria para ver as penitências.",
   },
-  preview = {
-    en="Show both banners next time you open Overview.",
-    es="Los estandartes aparecerán la próxima vez que abras Resumen.",
-    fr="Les bannières apparaîtront à la prochaine ouverture de l’aperçu.",
-    de="Beim nächsten Öffnen der Übersicht werden beide Banner angezeigt.",
-    it="Gli stendardi appariranno alla prossima apertura del riepilogo.",
-    pl="Oba sztandary pojawią się przy następnym otwarciu przeglądu.",
-    ru="При следующем открытии обзора появятся оба знамени.",
-    ["br-pt"]="Os estandartes aparecerão na próxima vez que abrir a visão geral.",
-  }
 }
